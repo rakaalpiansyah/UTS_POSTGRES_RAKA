@@ -7,8 +7,8 @@ services:
     container_name: postgres_RakaAlpiansyah
     restart: always
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: "${POSTGRES_USER:?Isi POSTGRES_USER di .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di .env}"
     ports:
       - "22112:5432" 
     volumes:
@@ -21,7 +21,7 @@ services:
     restart: always
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@example.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_DEFAULT_PASSWORD: "${PGADMIN_DEFAULT_PASSWORD:?Isi PGADMIN_DEFAULT_PASSWORD di .env}"
     ports:
       - "44112:80" 
     depends_on:
